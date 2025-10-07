@@ -1,0 +1,55 @@
+plugins {
+    id 'java'
+    id 'idea'
+}
+
+group = 'com.patricamontano.qa'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    serenityVersion = '4.1.14'
+}
+
+sourceCompatibility = '17'
+targetCompatibility = '17'
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+dependencies {
+    // Serenity BDD + Screenplay
+    testImplementation "net.serenity-bdd:serenity-core:$serenityVersion"
+    testImplementation "net.serenity-bdd:serenity-junit:$serenityVersion"
+    testImplementation "net.serenity-bdd:serenity-screenplay:$serenityVersion"
+    testImplementation "net.serenity-bdd:serenity-screenplay-webdriver:$serenityVersion"
+    testImplementation "net.serenity-bdd:serenity-cucumber:$serenityVersion"
+
+    // Selenium WebDriver
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.21.0'
+
+    // Logging (opcional)
+    testImplementation 'ch.qos.logback:logback-classic:1.2.11'
+
+    // JUnit 4
+    testImplementation 'junit:junit:4.13.2'
+}
+
+sourceSets {
+    test {
+        java.srcDirs = ['src/test/java']
+        resources.srcDirs = ['src/test/resources']
+    }
+}
+
+test {
+    useJUnit()
+    include '**/*Runner.class'
+    testLogging {
+        events "passed", "failed", "skipped"
+    }
+}

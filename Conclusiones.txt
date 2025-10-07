@@ -1,0 +1,17 @@
+Este proyecto demuestra la implementación de pruebas automatizadas con Serenity BDD y el patrón Screenplay, permitiendo una organización clara y escalable.
+El uso de Gradle simplifica la ejecución desde la línea de comandos y la generación automática de reportes detallados, facilitando la trazabilidad y análisis de resultados.
+
+El caso de prueba fallo debido a que se espera un mensaje de respuesta diferente
+
+
+Feature: Flujo de compra en SauceDemo
+
+  Scenario: El usuario completa una compra exitosa
+    Given que el usuario abre la página de SauceDemo
+    When inicia sesión con credenciales válidas
+    And agrega dos productos al carrito
+    And realiza el proceso de checkout
+    Then debe ver el mensaje "THANK YOU FOR YOUR ORDER"
+
+
+Se esperaba “THANK YOU FOR YOUR ORDER”, pero se obtuvo "Thank you for your order!"
